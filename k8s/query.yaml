@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: query
+  labels:
+    app: query
+  annotations:
+    kubernetes.io/change-cause: "Version initiale query"
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app: query
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: query
+    spec:
+      containers:
+        - name: query
+          image: queryatest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 4002
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: query-srv
+  labels:
+    app: query
+spec:
+  type: ClusterIP
+  selector:
+    app: query
+  ports:
+    - name: http
+      protocol: TCP
+      port: 4002
+      targetPort: http

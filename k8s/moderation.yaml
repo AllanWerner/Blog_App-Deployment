@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: moderation
+  labels:
+    app: moderation
+  annotations:
+    kubernetes.io/change-cause: "Version initiale moderation"
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app: moderation
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: moderation
+    spec:
+      containers:
+        - name: moderation
+          image: moderationatest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 4003
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: moderation-srv
+  labels:
+    app: moderation
+spec:
+  type: ClusterIP
+  selector:
+    app: moderation
+  ports:
+    - name: http
+      protocol: TCP
+      port: 4003
+      targetPort: http

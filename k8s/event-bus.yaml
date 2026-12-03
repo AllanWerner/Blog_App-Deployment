@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: event-bus
+  labels:
+    app: event-bus
+  annotations:
+    kubernetes.io/change-cause: "Version initiale event-bus"
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app: event-bus
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: event-bus
+    spec:
+      containers:
+        - name: event-bus
+          image: event-busatest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 4005
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: event-bus-srv
+  labels:
+    app: event-bus
+spec:
+  type: ClusterIP
+  selector:
+    app: event-bus
+  ports:
+    - name: http
+      protocol: TCP
+      port: 4005
+      targetPort: http
