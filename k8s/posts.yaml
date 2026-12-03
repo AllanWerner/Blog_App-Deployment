@@ -24,7 +24,7 @@ spec:
     spec:
       containers:
         - name: posts
-          image: postsatest
+          image: posts:latest
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

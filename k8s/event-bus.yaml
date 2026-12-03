@@ -24,7 +24,7 @@ spec:
     spec:
       containers:
         - name: event-bus
-          image: event-busatest
+          image: event-bus:latest
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

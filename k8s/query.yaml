@@ -24,7 +24,7 @@ spec:
     spec:
       containers:
         - name: query
-          image: queryatest
+          image: query:latest
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
